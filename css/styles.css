@@ -1,4 +1,14 @@
 
+/* ========================================
+   ENGLISH UP - MAIN STYLESHEET
+   Organized and optimized version
+======================================== */
+
+
+/* ========================================
+   1. VARIABLES AND RESET
+======================================== */
+
 :root {
     --primary: #6558dc;
     --primary-dark: #5144c2;
@@ -6,6 +16,16 @@
     --muted: #77798d;
     --background: #f8f8ff;
     --white: #ffffff;
+
+    --success: #28a879;
+    --success-dark: #167a55;
+    --error: #e36d6d;
+    --error-dark: #bd4141;
+
+    --border: #eeeef5;
+    --progress-bg: #eeedf7;
+
+    --transition: 0.25s ease;
 }
 
 * {
@@ -29,17 +49,27 @@ a {
     color: inherit;
 }
 
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+
+/* ========================================
+   2. NAVIGATION
+======================================== */
+
 .navbar {
     height: 82px;
     padding: 0 8%;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background: white;
+    background: var(--white);
     position: sticky;
     top: 0;
     z-index: 100;
-    border-bottom: 1px solid #eeeeF5;
+    border-bottom: 1px solid var(--border);
 }
 
 .logo {
@@ -63,7 +93,7 @@ a {
     height: 35px;
     border-radius: 11px;
     background: var(--primary);
-    color: white;
+    color: var(--white);
 }
 
 .nav-links {
@@ -74,6 +104,10 @@ a {
     font-weight: 600;
 }
 
+.nav-links a {
+    transition: color var(--transition);
+}
+
 .nav-links a:hover {
     color: var(--primary);
 }
@@ -81,12 +115,12 @@ a {
 .nav-button,
 .primary-button {
     background: var(--primary);
-    color: white;
+    color: var(--white);
     padding: 13px 23px;
     border-radius: 10px;
     font-weight: 700;
     font-size: 14px;
-    transition: 0.25s;
+    transition: var(--transition);
 }
 
 .nav-button:hover,
@@ -94,6 +128,11 @@ a {
     background: var(--primary-dark);
     transform: translateY(-2px);
 }
+
+
+/* ========================================
+   3. HERO SECTION
+======================================== */
 
 .hero {
     min-height: 590px;
@@ -146,6 +185,7 @@ a {
     border-radius: 10px;
     font-weight: 700;
     font-size: 14px;
+    transition: var(--transition);
 }
 
 .secondary-button:hover {
@@ -160,9 +200,14 @@ a {
 }
 
 .hero-note span {
-    color: #28a879;
+    color: var(--success);
     font-weight: bold;
 }
+
+
+/* ========================================
+   4. HERO VISUAL
+======================================== */
 
 .hero-visual {
     position: relative;
@@ -172,7 +217,7 @@ a {
 }
 
 .main-card {
-    background: white;
+    background: var(--white);
     width: min(100%, 350px);
     padding: 28px;
     border-radius: 25px;
@@ -229,7 +274,7 @@ a {
 }
 
 .progress-bar {
-    background: #eeedf7;
+    background: var(--progress-bg);
     height: 8px;
     border-radius: 10px;
     margin-top: 10px;
@@ -249,7 +294,7 @@ a {
     align-items: center;
     padding: 14px 17px;
     border-radius: 15px;
-    background: white;
+    background: var(--white);
     box-shadow: 0 10px 35px #20213a15;
 }
 
@@ -281,6 +326,11 @@ a {
     bottom: 35px;
     left: -15px;
 }
+
+
+/* ========================================
+   5. FEATURES SECTION
+======================================== */
 
 .features,
 .lessons {
@@ -314,9 +364,9 @@ a {
 
 .feature-card {
     padding: 30px;
-    border: 1px solid #eeeef5;
+    border: 1px solid var(--border);
     border-radius: 18px;
-    transition: 0.25s;
+    transition: var(--transition);
 }
 
 .feature-card:hover,
@@ -359,6 +409,11 @@ a {
     line-height: 1.8;
 }
 
+
+/* ========================================
+   6. LESSONS SECTION
+======================================== */
+
 .lessons {
     background: var(--background);
 }
@@ -372,9 +427,9 @@ a {
 .lesson-card {
     padding: 32px;
     border-radius: 20px;
-    background: white;
-    border: 1px solid #eeeef5;
-    transition: 0.25s;
+    background: var(--white);
+    border: 1px solid var(--border);
+    transition: var(--transition);
 }
 
 .lesson-art {
@@ -408,17 +463,25 @@ a {
     margin-top: 23px;
     border: none;
     background: var(--primary);
-    color: white;
+    color: var(--white);
     padding: 13px 20px;
     border-radius: 9px;
     font-weight: 700;
     cursor: pointer;
     font-family: inherit;
+    transition: var(--transition);
 }
 
 .lesson-button:hover {
     background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px #5144c225;
 }
+
+
+/* ========================================
+   7. FINAL CTA AND FOOTER
+======================================== */
 
 .final-cta {
     margin: 70px 10%;
@@ -426,7 +489,7 @@ a {
     border-radius: 25px;
     text-align: center;
     background: #262342;
-    color: white;
+    color: var(--white);
 }
 
 .final-cta h2 {
@@ -442,7 +505,7 @@ a {
 
 footer {
     padding: 35px 10%;
-    border-top: 1px solid #eeeef5;
+    border-top: 1px solid var(--border);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -454,7 +517,460 @@ footer p {
     font-size: 12px;
 }
 
+
+/* ========================================
+   8. QUIZ DIALOGS
+======================================== */
+
+.learning-dialog {
+    width: min(92%, 620px);
+    max-height: 90vh;
+    margin: auto;
+    padding: 0;
+    border: none;
+    border-radius: 22px;
+    background: var(--white);
+    color: var(--dark);
+    box-shadow: 0 25px 100px #17152d35;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.learning-dialog::backdrop {
+    background: #17152dcc;
+    backdrop-filter: blur(5px);
+    animation: backdrop-appear 0.3s ease-out;
+}
+
+.learning-dialog[open] {
+    animation: dialog-appear 0.3s ease-out;
+}
+
+.quiz-container {
+    padding: 35px;
+}
+
+.quiz-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.quiz-header h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 25px;
+    margin-top: 7px;
+}
+
+.close-quiz {
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 10px;
+    background: #f2f1f8;
+    cursor: pointer;
+    font-size: 17px;
+    transition: var(--transition);
+}
+
+.close-quiz:hover {
+    background: #e8e6f5;
+    transform: rotate(5deg);
+}
+
+
+/* ========================================
+   9. QUIZ PROGRESS
+======================================== */
+
+.quiz-progress-info {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+}
+
+.quiz-progress {
+    height: 8px;
+    background: var(--progress-bg);
+    border-radius: 20px;
+    margin-top: 12px;
+    overflow: hidden;
+}
+
+#quiz-progress-fill,
+#listening-progress-fill {
+    height: 100%;
+    width: 20%;
+    background: var(--primary);
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+
+/* ========================================
+   10. QUESTIONS AND ANSWERS
+======================================== */
+
+.question-area {
+    margin: 35px 0 25px;
+    animation: content-appear 0.35s ease-out;
+}
+
+.question-label {
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--primary);
+    letter-spacing: 1.2px;
+}
+
+.question-area h3 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 25px;
+    margin: 13px 0 8px;
+}
+
+.question-area p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.answer-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    animation: content-appear 0.35s ease-out;
+}
+
+.answer-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 72px;
+    padding: 15px;
+    border: 1px solid #e8e7f0;
+    border-radius: 12px;
+    background: var(--white);
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 13px;
+    text-align: left;
+    cursor: pointer;
+    transition:
+        background 0.25s ease,
+        color 0.25s ease,
+        border-color 0.25s ease,
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.answer-option:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: #f7f5ff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px #5144c215;
+}
+
+.option-letter {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    background: #f0edff;
+    color: var(--primary);
+    font-weight: 800;
+}
+
+.answer-option:disabled {
+    cursor: default;
+    opacity: 1;
+}
+
+.answer-option.correct {
+    border-color: var(--success);
+    background: #eaf8f1;
+    color: var(--success-dark);
+    transform: none;
+    box-shadow: none;
+}
+
+.answer-option.correct .option-letter {
+    background: #c9f0df;
+    color: var(--success-dark);
+}
+
+.answer-option.incorrect {
+    border-color: var(--error);
+    background: #fff0f0;
+    color: var(--error-dark);
+    transform: none;
+    box-shadow: none;
+}
+
+.answer-option.incorrect .option-letter {
+    background: #ffdddd;
+    color: var(--error-dark);
+}
+
+
+/* ========================================
+   11. QUIZ FEEDBACK AND BUTTONS
+======================================== */
+
+.feedback {
+    min-height: 24px;
+    margin-top: 20px;
+    font-size: 13px;
+    font-weight: 700;
+    animation: feedback-appear 0.25s ease-out;
+}
+
+.correct-feedback {
+    color: #16845a;
+}
+
+.incorrect-feedback {
+    color: #c44b4b;
+}
+
+.quiz-next {
+    width: 100%;
+    margin-top: 20px;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    background: var(--primary);
+    color: var(--white);
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.quiz-next:hover:not(:disabled) {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px #5144c225;
+}
+
+.quiz-next:disabled {
+    background: #c9c6df;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+
+/* ========================================
+   12. QUIZ RESULTS
+======================================== */
+
+.quiz-results {
+    padding: 35px 0 10px;
+    text-align: center;
+    animation: results-appear 0.45s ease-out;
+}
+
+.results-icon {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+.quiz-results h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 30px;
+    margin: 12px 0;
+}
+
+.score-circle {
+    display: grid;
+    place-items: center;
+    width: 130px;
+    height: 130px;
+    margin: 25px auto;
+    border: 9px solid #e7e2ff;
+    border-radius: 50%;
+    background: #f6f4ff;
+    color: var(--primary);
+    transition: transform 0.3s ease;
+}
+
+.score-circle strong {
+    font-family: 'Outfit', sans-serif;
+    font-size: 33px;
+}
+
+.score-circle:hover {
+    transform: scale(1.05);
+}
+
+.quiz-results h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.quiz-results p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+
+/* ========================================
+   13. LISTENING MODULE
+======================================== */
+
+.listening-audio-box {
+    padding: 28px 15px;
+    margin: 22px 0;
+    border-radius: 17px;
+    background: #fff3eb;
+    text-align: center;
+}
+
+.audio-icon {
+    font-size: 48px;
+    margin-bottom: 12px;
+}
+
+.listening-audio-box h3 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.listening-audio-box p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.audio-play-button {
+    margin-top: 20px;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 10px;
+    background: #ed8a4e;
+    color: var(--white);
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.audio-play-button:hover {
+    background: #d9763a;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px #5144c225;
+}
+
+
+/* ========================================
+   14. KEYBOARD ACCESSIBILITY
+======================================== */
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid #a49bf5;
+    outline-offset: 4px;
+}
+
+.skip-link {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 9999;
+    padding: 12px 20px;
+    border-radius: 8px;
+    background: var(--primary);
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 700;
+    transform: translateY(-150%);
+    transition: transform 0.2s ease;
+}
+
+.skip-link:focus {
+    transform: translateY(0);
+    outline: 3px solid var(--dark);
+    outline-offset: 3px;
+}
+
+
+/* ========================================
+   15. ANIMATIONS
+======================================== */
+
+@keyframes dialog-appear {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes backdrop-appear {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes content-appear {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes feedback-appear {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes results-appear {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+/* ========================================
+   16. RESPONSIVE DESIGN
+======================================== */
+
+/* Tablets */
+
 @media (max-width: 850px) {
+
     .hero {
         grid-template-columns: 1fr;
         padding: 65px 7%;
@@ -471,9 +987,14 @@ footer p {
     .nav-links {
         gap: 15px;
     }
+
 }
 
+
+/* Mobile devices */
+
 @media (max-width: 560px) {
+
     .navbar {
         height: auto;
         padding: 18px 5%;
@@ -529,262 +1050,26 @@ footer p {
         flex-direction: column;
         text-align: center;
     }
-}
 
+    /* Quiz adjustments */
 
+    .learning-dialog {
+        width: 94%;
+        max-height: 88vh;
+        border-radius: 18px;
+    }
 
-
-
-
-/* ========================================
-   VOCABULARY MODULE
-======================================== */
-
-.learning-dialog {
-    width: min(92%, 620px);
-    max-height: 90vh;
-    margin: auto;
-    padding: 0;
-    border: none;
-    border-radius: 22px;
-    background: white;
-    color: var(--dark);
-    box-shadow: 0 25px 100px #17152d35;
-}
-
-.learning-dialog::backdrop {
-    background: #17152dcc;
-    backdrop-filter: blur(5px);
-}
-
-.quiz-container {
-    padding: 35px;
-}
-
-.quiz-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-}
-
-.quiz-header h2 {
-    font-family: 'Outfit', sans-serif;
-    font-size: 25px;
-    margin-top: 7px;
-}
-
-.close-quiz {
-    width: 38px;
-    height: 38px;
-    border: none;
-    border-radius: 10px;
-    background: #f2f1f8;
-    cursor: pointer;
-    font-size: 17px;
-}
-
-.quiz-progress-info {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 30px;
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--muted);
-}
-
-.quiz-progress {
-    height: 8px;
-    background: #eeedf7;
-    border-radius: 20px;
-    margin-top: 12px;
-    overflow: hidden;
-}
-
-#quiz-progress-fill {
-    height: 100%;
-    width: 20%;
-    background: var(--primary);
-    border-radius: 20px;
-    transition: width 0.3s;
-}
-
-.question-area {
-    margin: 35px 0 25px;
-}
-
-.question-label {
-    font-size: 10px;
-    font-weight: 800;
-    color: var(--primary);
-    letter-spacing: 1.2px;
-}
-
-.question-area h3 {
-    font-family: 'Outfit', sans-serif;
-    font-size: 25px;
-    margin: 13px 0 8px;
-}
-
-.question-area p {
-    color: var(--muted);
-    font-size: 13px;
-}
-
-.answer-options {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-}
-
-.answer-option {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 15px;
-    border: 1px solid #e8e7f0;
-    border-radius: 12px;
-    background: white;
-    font-family: inherit;
-    font-weight: 600;
-    font-size: 13px;
-    text-align: left;
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-.answer-option:hover:not(:disabled) {
-    border-color: var(--primary);
-    background: #f7f5ff;
-}
-
-.option-letter {
-    display: grid;
-    place-items: center;
-    width: 28px;
-    height: 28px;
-    flex-shrink: 0;
-    border-radius: 8px;
-    background: #f0edff;
-    color: var(--primary);
-    font-weight: 800;
-}
-
-.answer-option:disabled {
-    cursor: default;
-    opacity: 1;
-}
-
-.answer-option.correct {
-    border-color: #28a879;
-    background: #eaf8f1;
-    color: #167a55;
-}
-
-.answer-option.correct .option-letter {
-    background: #c9f0df;
-    color: #167a55;
-}
-
-.answer-option.incorrect {
-    border-color: #e36d6d;
-    background: #fff0f0;
-    color: #bd4141;
-}
-
-.answer-option.incorrect .option-letter {
-    background: #ffdddd;
-    color: #bd4141;
-}
-
-.feedback {
-    min-height: 24px;
-    margin-top: 20px;
-    font-size: 13px;
-    font-weight: 700;
-}
-
-.correct-feedback {
-    color: #16845a;
-}
-
-.incorrect-feedback {
-    color: #c44b4b;
-}
-
-.quiz-next {
-    width: 100%;
-    margin-top: 20px;
-    padding: 15px;
-    border: none;
-    border-radius: 10px;
-    background: var(--primary);
-    color: white;
-    font-family: inherit;
-    font-weight: 700;
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-.quiz-next:hover:not(:disabled) {
-    background: var(--primary-dark);
-}
-
-.quiz-next:disabled {
-    background: #c9c6df;
-    cursor: not-allowed;
-}
-
-.quiz-results {
-    padding: 35px 0 10px;
-    text-align: center;
-}
-
-.results-icon {
-    font-size: 55px;
-    margin-bottom: 15px;
-}
-
-.quiz-results h2 {
-    font-family: 'Outfit', sans-serif;
-    font-size: 30px;
-    margin: 12px 0;
-}
-
-.score-circle {
-    display: grid;
-    place-items: center;
-    width: 130px;
-    height: 130px;
-    margin: 25px auto;
-    border: 9px solid #e7e2ff;
-    border-radius: 50%;
-    background: #f6f4ff;
-    color: var(--primary);
-}
-
-.score-circle strong {
-    font-family: 'Outfit', sans-serif;
-    font-size: 33px;
-}
-
-.quiz-results h3 {
-    font-size: 16px;
-    margin-bottom: 10px;
-}
-
-.quiz-results p {
-    color: var(--muted);
-    font-size: 13px;
-}
-
-@media (max-width: 560px) {
     .quiz-container {
-        padding: 23px;
+        padding: 22px;
     }
 
     .answer-options {
         grid-template-columns: 1fr;
+    }
+
+    .answer-option {
+        min-height: 62px;
+        padding: 13px;
     }
 
     .quiz-header h2 {
@@ -794,51 +1079,32 @@ footer p {
     .question-area h3 {
         font-size: 21px;
     }
+
+    .listening-audio-box {
+        padding: 23px 12px;
+    }
+
+    .score-circle {
+        width: 115px;
+        height: 115px;
+    }
+
 }
 
 
 /* ========================================
-   LISTENING MODULE
+   17. REDUCED MOTION ACCESSIBILITY
 ======================================== */
 
-.listening-audio-box {
-    padding: 28px 15px;
-    margin: 22px 0;
-    border-radius: 17px;
-    background: #fff3eb;
-    text-align: center;
-}
+@media (prefers-reduced-motion: reduce) {
 
-.audio-icon {
-    font-size: 48px;
-    margin-bottom: 12px;
-}
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
 
-.listening-audio-box h3 {
-    font-family: 'Outfit', sans-serif;
-    font-size: 20px;
-    margin-bottom: 8px;
-}
-
-.listening-audio-box p {
-    color: var(--muted);
-    font-size: 12px;
-}
-
-.audio-play-button {
-    margin-top: 20px;
-    padding: 13px 25px;
-    border: none;
-    border-radius: 10px;
-    background: #ed8a4e;
-    color: white;
-    font-family: inherit;
-    font-weight: 700;
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-.audio-play-button:hover {
-    background: #d9763a;
-    transform: translateY(-2px);
 }
